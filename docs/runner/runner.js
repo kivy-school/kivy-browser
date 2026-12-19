@@ -71,12 +71,12 @@ globalThis.kivyRun = async (pack, id, args) => {
   }
 };
 
-// PyShader playground: the compiled .glsl into the package, then the preset's app on it
+// PySpirv playground: the compiled .glsl into the package, then the preset's app on it
 globalThis.kivyShader = async (id, glsl) => {
   const runner = await booted;
   const [kind, name] = id.split("/");
   runner.write_shader(kind, "playground", glsl);
-  await kivyRun("pyshader", id, [name, "playground"]);
+  await kivyRun("pyspirv", id, [name, "playground"]);
   return errorEl.hidden ? "" : errorEl.textContent;
 };
 

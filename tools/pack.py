@@ -16,7 +16,7 @@ KIVYMD_SHAPES = {  # need materialshapes
     'hero.py', 'imagelist.py', 'ios_buttons.py', 'ios_dialog.py', 'ios_liquid_dropdown.py',
     'ios_tabs.py', 'ios_textfielld.py', 'list.py', 'loadingindicator.py', 'material_scroll.py',
     'navigationdrawer.py', 'ripple_m3.py', 'search.py', 'apps/calls/main.py'}
-PYSHADER_GROUPS = (('ShaderTransitions', 'transitions'), ('EffectWidget', 'effects'),
+PYSPIRV_GROUPS = (('ShaderTransitions', 'transitions'), ('EffectWidget', 'effects'),
                    ('RenderContext', 'render'), ('Widgets', 'widgets'))
 GLES2_NAMES = ('position-attribute', 'texcoord-attribute', 'color-attribute', 'color-uniform',
                'opacity-uniform', 'uv-varying', 'color-varying', 'content-sampler')
@@ -110,8 +110,8 @@ def kivymd_apps(root):
     return [a for a in apps if a['path'].removeprefix('examples/') not in KIVYMD_SHAPES]
 
 
-def pyshader_options(section):
-    '''The compiler options pyshader_builder passes pyshader.wasm for a [tool.pyshader] section.'''
+def pyspirv_options(section):
+    '''The compiler options pyspirv_builder passes pyspirv.wasm for a [tool.pyspirv] section.'''
     s = section
     parts = [f"target={s.get('target', 'fragment')}", f"format={s.get('format', 'spirv')}"]
     if s.get('content-top-down'):
@@ -131,33 +131,35 @@ def pyshader_options(section):
     return ' '.join(parts)
 
 
-def pyshader_modules(wheel, stdlib, site):
+def pyspirv_modules(wheel, stdlib, site):
     '''The modules the playground's compiler can import: the stdlib and the package's own.'''
     modules = {}
     for f in sorted(stdlib.rglob('*.py')):
         parts = f.relative_to(stdlib).with_suffix('').parts
         parts = parts[:-1] if parts[-1] == '__init__' else parts
-        if parts[:1] == ('pyshader',) and len(parts) > 1:
+        if parts[:1] == ('pyspirv',) and len(parts) > 1:
             modules['.'.join(parts)] = f.read_text()
     with zipfile.ZipFile(wheel) as z:
         shaders = {n[:-5] for n in z.namelist() if n.endswith('.glsl')}
         for n in z.namelist():
             if n.endswith('.py') and n.count('/') == 2 and n[:-3] not in shaders and not n.endswith('__init__.py'):
                 modules[n.rsplit('/', 1)[1][:-3]] = z.read(n).decode()
-    (site / 'apps' / 'pyshader').mkdir(parents=True, exist_ok=True)
-    (site / 'apps' / 'pyshader' / 'modules.json').write_text(json.dumps(modules))
+    (site / 'apps' / 'pyspirv').mkdir(parents=True, exist_ok=True)
+    (site / 'apps' / 'pyspirv' / 'modules.json').write_text(json.dumps(modules))
 
 
-def pyshader_apps(wheel, pyproject, site):
-    '''An app per shader in the kivy_pyshader wheel; its .py and .glsl copied for the code view.'''
-    sections = {s['source']: s for s in tomllib.loads(pyproject.read_text())['tool']['pyshader'].values()
-                if isinstance(s, dict)}
-    out = site / 'apps' / 'pyshader' / 'src'
+def pyspirv_apps(wheel, pyproject, site):
+    '''An app per shader in the kivy_pyspirv wheel; its .py and .glsl copied for the code view.'''
+    tool = tomllib.loads(pyproject.read_text())['tool']['pyspirv']
+    shared = tool.get('globals', {})
+    sections = {s['source']: {**shared, **s} for name, s in tool.items()
+                if isinstance(s, dict) and name != 'globals'}
+    out = site / 'apps' / 'pyspirv' / 'src'
     apps = []
     with zipfile.ZipFile(wheel) as z:
-        for group, kind in PYSHADER_GROUPS:
+        for group, kind in PYSPIRV_GROUPS:
             for name in sorted(n for n in z.namelist()
-                               if n.startswith(f'kivy_pyshader/{kind}/') and n.endswith('.glsl')):
+                               if n.startswith(f'kivy_pyspirv/{kind}/') and n.endswith('.glsl')):
                 stem = name[:-5].rsplit('/', 1)[1]
                 py = z.read(name[:-5] + '.py')
                 for ext, data in (('.py', py), ('.glsl', z.read(name))):
@@ -167,7 +169,7 @@ def pyshader_apps(wheel, pyproject, site):
                 apps.append({'group': group, 'title': doc.splitlines()[0] if doc else stem,
                              'id': f'{kind}/{stem}', 'path': f'{kind}/main.py', 'args': [stem],
                              'shader': f'{kind}/{stem}',
-                             'options': pyshader_options(sections[f'src/kivy_pyshader/{kind}/{stem}.py'])})
+                             'options': pyspirv_options(sections[f'src/kivy_pyspirv/{kind}/{stem}.py'])})
     return apps
 
 
@@ -181,9 +183,9 @@ def main():
     ap.add_argument('--carbonkivy-source', required=True)
     ap.add_argument('--kivymd-root', type=Path, required=True)
     ap.add_argument('--kivymd-source', required=True)
-    ap.add_argument('--pyshader-examples', type=Path, required=True)
-    ap.add_argument('--pyshader-source', required=True)
-    ap.add_argument('--pyshader-stdlib', type=Path, required=True)
+    ap.add_argument('--pyspirv-examples', type=Path, required=True)
+    ap.add_argument('--pyspirv-source', required=True)
+    ap.add_argument('--pyspirv-stdlib', type=Path, required=True)
     ap.add_argument('wheels', type=Path, nargs='+', help='kivy first')
     args = ap.parse_args()
 
@@ -196,11 +198,11 @@ def main():
     pack('carbonkivy', args.carbonkivy_examples, carbonkivy_apps(args.carbonkivy_examples),
          args.site, args.carbonkivy_source)
     pack('kivymd', args.kivymd_root, kivymd_apps(args.kivymd_root), args.site, args.kivymd_source)
-    wheel = next(w for w in args.wheels if w.name.startswith('kivy_pyshader-'))
-    pack('pyshader', args.pyshader_examples,
-         pyshader_apps(wheel, args.pyshader_examples.parent / 'pyproject.toml', args.site),
-         args.site, args.pyshader_source)
-    pyshader_modules(wheel, args.pyshader_stdlib, args.site)
+    wheel = next(w for w in args.wheels if w.name.startswith('kivy_pyspirv-'))
+    pack('pyspirv', args.pyspirv_examples,
+         pyspirv_apps(wheel, args.pyspirv_examples.parent / 'pyproject.toml', args.site),
+         args.site, args.pyspirv_source)
+    pyspirv_modules(wheel, args.pyspirv_stdlib, args.site)
 
 
 if __name__ == '__main__':
