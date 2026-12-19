@@ -28,12 +28,11 @@ mkdir -p build
 uv run --no-project -p '>=3.13' --refresh-package pyspirv --refresh-package pyspirv-stdlib \
     --with 'pyspirv<0.1.0' --with 'pyspirv-stdlib<0.1.0' python - <<'EOF'
 import shutil
-from importlib.metadata import version
-from pathlib import Path
-import pyspirv.stdlib, pyspirv_builder
-print(f"pyspirv {version('pyspirv')}, pyspirv-stdlib {version('pyspirv-stdlib')}")
-shutil.copy(Path(pyspirv_builder.__file__).with_name('pyspirv.wasm'), 'build/pyspirv.wasm')
-shutil.copytree(pyspirv.stdlib.__path__[0], 'build/pyspirv-stdlib/pyspirv/stdlib',
+from importlib.metadata import distribution
+pyspirv, stdlib = distribution('pyspirv'), distribution('pyspirv-stdlib')
+print(f'pyspirv {pyspirv.version}, pyspirv-stdlib {stdlib.version}')
+shutil.copy(pyspirv.locate_file('pyspirv_builder/pyspirv.wasm'), 'build/pyspirv.wasm')
+shutil.copytree(stdlib.locate_file('pyspirv/stdlib'), 'build/pyspirv-stdlib/pyspirv/stdlib',
                 ignore=shutil.ignore_patterns('__pycache__'))
 EOF
 PYSPIRV_WASM=${PYSPIRV_WASM:-build/pyspirv.wasm}
