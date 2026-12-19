@@ -415,10 +415,10 @@ index f080562..f61d69f 100755
  
  class ThumbIcon(MDIcon):
 diff --git a/kivymd/uix/tab/tab.py b/kivymd/uix/tab/tab.py
-index 43560b1..3a8fa39 100755
+index ec2a0cd..0527e39 100755
 --- a/kivymd/uix/tab/tab.py
 +++ b/kivymd/uix/tab/tab.py
-@@ -1950,7 +1950,7 @@ class MDTabsPrimary(DeclarativeBehavior, ThemableBehavior, BoxLayout):
+@@ -1949,7 +1949,7 @@ class MDTabsPrimary(DeclarativeBehavior, ThemableBehavior, BoxLayout):
              lambda x: self._switch_tab(instance, text, icon), 0.8
          )
  
@@ -427,7 +427,7 @@ index 43560b1..3a8fa39 100755
          """Sets the active tab item."""
  
          for widget in self.ids.container.children:
-@@ -2471,7 +2471,7 @@ class IOSTabBarItem(DeclarativeBehavior, ButtonBehavior, BoxLayout):
+@@ -2470,7 +2470,7 @@ class IOSTabBarItem(DeclarativeBehavior, ButtonBehavior, BoxLayout):
              active=self._update_colors,
              active_color=self._update_colors,
              inactive_color=self._update_colors,
@@ -436,7 +436,7 @@ index 43560b1..3a8fa39 100755
          )
  
      def add_widget(self, widget, index=0, canvas=None):
-@@ -2513,7 +2513,7 @@ class IOSTabBarItem(DeclarativeBehavior, ButtonBehavior, BoxLayout):
+@@ -2514,7 +2514,7 @@ class IOSTabBarItem(DeclarativeBehavior, ButtonBehavior, BoxLayout):
                  super().add_widget(Widget(size_hint_y=1))
  
      def _on_state_change(self, instance, value):
@@ -445,15 +445,15 @@ index 43560b1..3a8fa39 100755
  
      def _update_colors(self, *args):
          color = self.active_color if self.active else self.inactive_color
-@@ -2813,7 +2813,7 @@ class IOSBaseTabBar(ThemableBehavior, IOSButtonBehavior, FloatLayout):
+@@ -2815,7 +2815,7 @@ class IOSBaseTabBar(ThemableBehavior, IOSButtonBehavior, FloatLayout):
      def _on_anim_complete(self, anim, instance):
          self._animating = False
  
 -    def _on_item_release(self, item):
 +    def _on_item_release(self, item, *args):
-         self.select_tab(item)
+         if item is self.current_item:
+             return
  
-     def _update_spring_physics(self, dt):
 diff --git a/kivymd/uix/tooltip/tooltip.py b/kivymd/uix/tooltip/tooltip.py
 index cad0b9a..e733e30 100644
 --- a/kivymd/uix/tooltip/tooltip.py

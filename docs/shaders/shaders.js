@@ -1,8 +1,8 @@
-import { compile, CompileError } from "./pyshader.js";
+import { compile, CompileError } from "./pyspirv.js";
 
 const MONACO = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs";
 const RELOAD_DELAY = 600;
-const KEY = "kb-pyshader-preset";
+const KEY = "kb-pyspirv-preset";
 
 const params = new URLSearchParams(location.search);
 const status = document.getElementById("status");
@@ -20,8 +20,8 @@ const text = async (url) => {
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   return r.text();
 };
-const manifest = text("../apps/pyshader.json").then(JSON.parse);
-const modules = text("../apps/pyshader/modules.json").then(JSON.parse, () => ({}));
+const manifest = text("../apps/pyspirv.json").then(JSON.parse);
+const modules = text("../apps/pyspirv/modules.json").then(JSON.parse, () => ({}));
 const monaco = await loadMonaco();
 
 const dark = matchMedia("(prefers-color-scheme: dark)");
@@ -43,7 +43,7 @@ for (const b of tabs) b.onclick = () => showFile(b.dataset.file);
 
 async function load(app) {
   current = app;
-  const base = `../apps/pyshader/src/${app.shader}`;
+  const base = `../apps/pyspirv/src/${app.shader}`;
   const [py, glsl] = await Promise.all([text(`${base}.py`), text(`${base}.glsl`)]);
   quiet = true;
   models.py.setValue(py);
@@ -59,7 +59,7 @@ async function load(app) {
 
 function showProblems(errors) {
   const lines = models.py.getLineCount();
-  monaco.editor.setModelMarkers(models.py, "pyshader", errors
+  monaco.editor.setModelMarkers(models.py, "pyspirv", errors
     .filter((e) => e.line && !e.file && e.line <= lines)
     .map((e) => ({
       severity: monaco.MarkerSeverity.Error, message: e.message,
@@ -72,7 +72,7 @@ function showProblems(errors) {
 
 async function runner(appId) {
   if (!frame.getAttribute("src")) {
-    frame.src = `../runner/?pack=pyshader${appId ? `&app=${encodeURIComponent(appId)}` : ""}`;
+    frame.src = `../runner/?pack=pyspirv${appId ? `&app=${encodeURIComponent(appId)}` : ""}`;
     if (appId) return null;
   }
   while (!frame.contentWindow?.kivyRun) await sleep(50);
@@ -86,7 +86,7 @@ globalThis.shaderShow = async (id) => {
   preset.hidden = true;
   status.textContent = "";
   await load(app);
-  (await runner(app.id))?.kivyRun("pyshader", app.id);
+  (await runner(app.id))?.kivyRun("pyspirv", app.id);
 };
 
 globalThis.shaderPlayground = async (id) => {
@@ -136,7 +136,7 @@ async function reload() {
     } catch (err) {
       if (!(err instanceof CompileError)) throw err;
       showProblems([err]);
-      status.textContent = "PyShader error";
+      status.textContent = "PySpirv error";
       return;
     }
     showProblems([]);
@@ -157,7 +157,7 @@ async function reload() {
 }
 
 function fold() {
-  const FOLD = "kb-pyshader-folded";
+  const FOLD = "kb-pyspirv-folded";
   let folded = null;
   try { folded = JSON.parse(localStorage.getItem(FOLD)); } catch {}
   folded ??= matchMedia("(orientation: portrait)").matches;

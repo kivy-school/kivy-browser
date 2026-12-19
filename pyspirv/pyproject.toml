@@ -1,0 +1,627 @@
+[project]
+name = "kivy-pyspirv"
+version = "0.1.0"
+description = "PySpirv shaders compiled to OpenGL ES 2 for Kivy"
+requires-python = ">=3.13"
+dependencies = ["kivy>=2.3"]
+
+[build-system]
+requires = ["pyspirv<0.1.0", "pyspirv-stdlib<0.1.0"]
+build-backend = "pyspirv_builder"
+
+[tool.pyspirv.globals]
+format = "gles2"
+single-file = true
+position-attribute = "vPosition"
+texcoord-attribute = "vTexCoords0"
+position-matrices = ["projection_mat", "modelview_mat"]
+uv-varying = "tex_coord0"
+content = true
+content-sampler = "texture0"
+
+[tool.pyspirv.effects-bloom]
+source = "src/kivy_pyspirv/effects/bloom.py"
+output = "src/kivy_pyspirv/effects/bloom.glsl"
+target = "compute"
+
+[tool.pyspirv.effects-blur]
+source = "src/kivy_pyspirv/effects/blur.py"
+output = "src/kivy_pyspirv/effects/blur.glsl"
+target = "compute"
+
+[tool.pyspirv.effects-chromatic]
+source = "src/kivy_pyspirv/effects/chromatic.py"
+output = "src/kivy_pyspirv/effects/chromatic.glsl"
+target = "compute"
+
+[tool.pyspirv.effects-crt]
+source = "src/kivy_pyspirv/effects/crt.py"
+output = "src/kivy_pyspirv/effects/crt.glsl"
+target = "compute"
+
+[tool.pyspirv.effects-identity]
+source = "src/kivy_pyspirv/effects/identity.py"
+output = "src/kivy_pyspirv/effects/identity.glsl"
+target = "compute"
+
+[tool.pyspirv.effects-pixelate]
+source = "src/kivy_pyspirv/effects/pixelate.py"
+output = "src/kivy_pyspirv/effects/pixelate.glsl"
+target = "compute"
+
+[tool.pyspirv.effects-ripple]
+source = "src/kivy_pyspirv/effects/ripple.py"
+output = "src/kivy_pyspirv/effects/ripple.glsl"
+target = "compute"
+
+[tool.pyspirv.effects-tint]
+source = "src/kivy_pyspirv/effects/tint.py"
+output = "src/kivy_pyspirv/effects/tint.glsl"
+target = "compute"
+arguments = ["tint:float4", "strength:float"]
+
+[tool.pyspirv.effects-wave]
+source = "src/kivy_pyspirv/effects/wave.py"
+output = "src/kivy_pyspirv/effects/wave.glsl"
+target = "compute"
+
+[tool.pyspirv.render-halfmath]
+source = "src/kivy_pyspirv/render/halfmath.py"
+output = "src/kivy_pyspirv/render/halfmath.glsl"
+uv-top-down = true
+color-varying = "frag_color"
+color-uniform = "color"
+opacity-uniform = "opacity"
+
+[tool.pyspirv.render-julia]
+source = "src/kivy_pyspirv/render/julia.py"
+output = "src/kivy_pyspirv/render/julia.glsl"
+uv-top-down = true
+color-varying = "frag_color"
+color-uniform = "color"
+opacity-uniform = "opacity"
+
+[tool.pyspirv.render-lambdas]
+source = "src/kivy_pyspirv/render/lambdas.py"
+output = "src/kivy_pyspirv/render/lambdas.glsl"
+uv-top-down = true
+color-varying = "frag_color"
+color-uniform = "color"
+opacity-uniform = "opacity"
+
+[tool.pyspirv.render-plasma]
+source = "src/kivy_pyspirv/render/plasma.py"
+output = "src/kivy_pyspirv/render/plasma.glsl"
+uv-top-down = true
+color-varying = "frag_color"
+color-uniform = "color"
+opacity-uniform = "opacity"
+
+[tool.pyspirv.render-raymarch]
+source = "src/kivy_pyspirv/render/raymarch.py"
+output = "src/kivy_pyspirv/render/raymarch.glsl"
+uv-top-down = true
+color-varying = "frag_color"
+color-uniform = "color"
+opacity-uniform = "opacity"
+
+[tool.pyspirv.render-rings]
+source = "src/kivy_pyspirv/render/rings.py"
+output = "src/kivy_pyspirv/render/rings.glsl"
+uv-top-down = true
+color-varying = "frag_color"
+color-uniform = "color"
+opacity-uniform = "opacity"
+
+[tool.pyspirv.render-tunnel]
+source = "src/kivy_pyspirv/render/tunnel.py"
+output = "src/kivy_pyspirv/render/tunnel.glsl"
+uv-top-down = true
+color-varying = "frag_color"
+color-uniform = "color"
+opacity-uniform = "opacity"
+
+[tool.pyspirv.transitions-angular]
+source = "src/kivy_pyspirv/transitions/angular.py"
+output = "src/kivy_pyspirv/transitions/angular.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-bounce]
+source = "src/kivy_pyspirv/transitions/bounce.py"
+output = "src/kivy_pyspirv/transitions/bounce.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-bow-tie-horizontal]
+source = "src/kivy_pyspirv/transitions/bow_tie_horizontal.py"
+output = "src/kivy_pyspirv/transitions/bow_tie_horizontal.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-bow-tie-vertical]
+source = "src/kivy_pyspirv/transitions/bow_tie_vertical.py"
+output = "src/kivy_pyspirv/transitions/bow_tie_vertical.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-burn]
+source = "src/kivy_pyspirv/transitions/burn.py"
+output = "src/kivy_pyspirv/transitions/burn.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-butterfly-wave-scrawler]
+source = "src/kivy_pyspirv/transitions/butterfly_wave_scrawler.py"
+output = "src/kivy_pyspirv/transitions/butterfly_wave_scrawler.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-cannabis-leaf]
+source = "src/kivy_pyspirv/transitions/cannabis_leaf.py"
+output = "src/kivy_pyspirv/transitions/cannabis_leaf.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-circle]
+source = "src/kivy_pyspirv/transitions/circle.py"
+output = "src/kivy_pyspirv/transitions/circle.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-circle-open]
+source = "src/kivy_pyspirv/transitions/circle_open.py"
+output = "src/kivy_pyspirv/transitions/circle_open.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-color-phase]
+source = "src/kivy_pyspirv/transitions/color_phase.py"
+output = "src/kivy_pyspirv/transitions/color_phase.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-colour-distance]
+source = "src/kivy_pyspirv/transitions/colour_distance.py"
+output = "src/kivy_pyspirv/transitions/colour_distance.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-crazy-parametric-fun]
+source = "src/kivy_pyspirv/transitions/crazy_parametric_fun.py"
+output = "src/kivy_pyspirv/transitions/crazy_parametric_fun.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-cross-hatch]
+source = "src/kivy_pyspirv/transitions/cross_hatch.py"
+output = "src/kivy_pyspirv/transitions/cross_hatch.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-cross-warp]
+source = "src/kivy_pyspirv/transitions/cross_warp.py"
+output = "src/kivy_pyspirv/transitions/cross_warp.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-cross-zoom]
+source = "src/kivy_pyspirv/transitions/cross_zoom.py"
+output = "src/kivy_pyspirv/transitions/cross_zoom.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-cube]
+source = "src/kivy_pyspirv/transitions/cube.py"
+output = "src/kivy_pyspirv/transitions/cube.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-directional-easing]
+source = "src/kivy_pyspirv/transitions/directional_easing.py"
+output = "src/kivy_pyspirv/transitions/directional_easing.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-directional-warp]
+source = "src/kivy_pyspirv/transitions/directional_warp.py"
+output = "src/kivy_pyspirv/transitions/directional_warp.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-directional-wipe]
+source = "src/kivy_pyspirv/transitions/directional_wipe.py"
+output = "src/kivy_pyspirv/transitions/directional_wipe.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-doom-screen]
+source = "src/kivy_pyspirv/transitions/doom_screen.py"
+output = "src/kivy_pyspirv/transitions/doom_screen.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-doorway]
+source = "src/kivy_pyspirv/transitions/doorway.py"
+output = "src/kivy_pyspirv/transitions/doorway.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-dreamy]
+source = "src/kivy_pyspirv/transitions/dreamy.py"
+output = "src/kivy_pyspirv/transitions/dreamy.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-dreamy-zoom]
+source = "src/kivy_pyspirv/transitions/dreamy_zoom.py"
+output = "src/kivy_pyspirv/transitions/dreamy_zoom.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-fade]
+source = "src/kivy_pyspirv/transitions/fade.py"
+output = "src/kivy_pyspirv/transitions/fade.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-fade-color]
+source = "src/kivy_pyspirv/transitions/fade_color.py"
+output = "src/kivy_pyspirv/transitions/fade_color.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-fade-grayscale]
+source = "src/kivy_pyspirv/transitions/fade_grayscale.py"
+output = "src/kivy_pyspirv/transitions/fade_grayscale.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-film-burn]
+source = "src/kivy_pyspirv/transitions/film_burn.py"
+output = "src/kivy_pyspirv/transitions/film_burn.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-fly-eye]
+source = "src/kivy_pyspirv/transitions/fly_eye.py"
+output = "src/kivy_pyspirv/transitions/fly_eye.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-glitch-displace]
+source = "src/kivy_pyspirv/transitions/glitch_displace.py"
+output = "src/kivy_pyspirv/transitions/glitch_displace.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-glitch-memories]
+source = "src/kivy_pyspirv/transitions/glitch_memories.py"
+output = "src/kivy_pyspirv/transitions/glitch_memories.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-grid-flip]
+source = "src/kivy_pyspirv/transitions/grid_flip.py"
+output = "src/kivy_pyspirv/transitions/grid_flip.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-heart]
+source = "src/kivy_pyspirv/transitions/heart.py"
+output = "src/kivy_pyspirv/transitions/heart.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-hexagonalize]
+source = "src/kivy_pyspirv/transitions/hexagonalize.py"
+output = "src/kivy_pyspirv/transitions/hexagonalize.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-kaleidoscope]
+source = "src/kivy_pyspirv/transitions/kaleidoscope.py"
+output = "src/kivy_pyspirv/transitions/kaleidoscope.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-left-right]
+source = "src/kivy_pyspirv/transitions/left_right.py"
+output = "src/kivy_pyspirv/transitions/left_right.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-linear-blur]
+source = "src/kivy_pyspirv/transitions/linear_blur.py"
+output = "src/kivy_pyspirv/transitions/linear_blur.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-luminance-melt]
+source = "src/kivy_pyspirv/transitions/luminance_melt.py"
+output = "src/kivy_pyspirv/transitions/luminance_melt.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-morph]
+source = "src/kivy_pyspirv/transitions/morph.py"
+output = "src/kivy_pyspirv/transitions/morph.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-mosaic]
+source = "src/kivy_pyspirv/transitions/mosaic.py"
+output = "src/kivy_pyspirv/transitions/mosaic.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-multiply-blend]
+source = "src/kivy_pyspirv/transitions/multiply_blend.py"
+output = "src/kivy_pyspirv/transitions/multiply_blend.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-page-curl]
+source = "src/kivy_pyspirv/transitions/page_curl.py"
+output = "src/kivy_pyspirv/transitions/page_curl.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-perlin]
+source = "src/kivy_pyspirv/transitions/perlin.py"
+output = "src/kivy_pyspirv/transitions/perlin.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-pinwheel]
+source = "src/kivy_pyspirv/transitions/pinwheel.py"
+output = "src/kivy_pyspirv/transitions/pinwheel.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-pixelize]
+source = "src/kivy_pyspirv/transitions/pixelize.py"
+output = "src/kivy_pyspirv/transitions/pixelize.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-polar-function]
+source = "src/kivy_pyspirv/transitions/polar_function.py"
+output = "src/kivy_pyspirv/transitions/polar_function.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-polka-dots-curtain]
+source = "src/kivy_pyspirv/transitions/polka_dots_curtain.py"
+output = "src/kivy_pyspirv/transitions/polka_dots_curtain.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-radial]
+source = "src/kivy_pyspirv/transitions/radial.py"
+output = "src/kivy_pyspirv/transitions/radial.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-random-noise]
+source = "src/kivy_pyspirv/transitions/random_noise.py"
+output = "src/kivy_pyspirv/transitions/random_noise.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-random-squares]
+source = "src/kivy_pyspirv/transitions/random_squares.py"
+output = "src/kivy_pyspirv/transitions/random_squares.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-ripple]
+source = "src/kivy_pyspirv/transitions/ripple.py"
+output = "src/kivy_pyspirv/transitions/ripple.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-rotate]
+source = "src/kivy_pyspirv/transitions/rotate.py"
+output = "src/kivy_pyspirv/transitions/rotate.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-rotate-scale-fade]
+source = "src/kivy_pyspirv/transitions/rotate_scale_fade.py"
+output = "src/kivy_pyspirv/transitions/rotate_scale_fade.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-simple-zoom]
+source = "src/kivy_pyspirv/transitions/simple_zoom.py"
+output = "src/kivy_pyspirv/transitions/simple_zoom.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-squares-wire]
+source = "src/kivy_pyspirv/transitions/squares_wire.py"
+output = "src/kivy_pyspirv/transitions/squares_wire.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-squeeze]
+source = "src/kivy_pyspirv/transitions/squeeze.py"
+output = "src/kivy_pyspirv/transitions/squeeze.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-swap]
+source = "src/kivy_pyspirv/transitions/swap.py"
+output = "src/kivy_pyspirv/transitions/swap.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-swirl]
+source = "src/kivy_pyspirv/transitions/swirl.py"
+output = "src/kivy_pyspirv/transitions/swirl.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-tangent-motion-blur]
+source = "src/kivy_pyspirv/transitions/tangent_motion_blur.py"
+output = "src/kivy_pyspirv/transitions/tangent_motion_blur.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-top-bottom]
+source = "src/kivy_pyspirv/transitions/top_bottom.py"
+output = "src/kivy_pyspirv/transitions/top_bottom.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-undulating-burn-out]
+source = "src/kivy_pyspirv/transitions/undulating_burn_out.py"
+output = "src/kivy_pyspirv/transitions/undulating_burn_out.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-water-drop]
+source = "src/kivy_pyspirv/transitions/water_drop.py"
+output = "src/kivy_pyspirv/transitions/water_drop.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-wind]
+source = "src/kivy_pyspirv/transitions/wind.py"
+output = "src/kivy_pyspirv/transitions/wind.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-window-blinds]
+source = "src/kivy_pyspirv/transitions/window_blinds.py"
+output = "src/kivy_pyspirv/transitions/window_blinds.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-window-slice]
+source = "src/kivy_pyspirv/transitions/window_slice.py"
+output = "src/kivy_pyspirv/transitions/window_slice.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-wipe-down]
+source = "src/kivy_pyspirv/transitions/wipe_down.py"
+output = "src/kivy_pyspirv/transitions/wipe_down.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-wipe-left]
+source = "src/kivy_pyspirv/transitions/wipe_left.py"
+output = "src/kivy_pyspirv/transitions/wipe_left.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-wipe-right]
+source = "src/kivy_pyspirv/transitions/wipe_right.py"
+output = "src/kivy_pyspirv/transitions/wipe_right.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-wipe-up]
+source = "src/kivy_pyspirv/transitions/wipe_up.py"
+output = "src/kivy_pyspirv/transitions/wipe_up.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.transitions-zoom-in-circles]
+source = "src/kivy_pyspirv/transitions/zoom_in_circles.py"
+output = "src/kivy_pyspirv/transitions/zoom_in_circles.glsl"
+target = "compute"
+arguments = ["t:float"]
+
+[tool.pyspirv.widgets-gear]
+source = "src/kivy_pyspirv/widgets/gear.py"
+output = "src/kivy_pyspirv/widgets/gear.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["teeth:float", "last_teeth:float", "pressed:float", "tint:float4"]
+
+[tool.pyspirv.widgets-morph]
+source = "src/kivy_pyspirv/widgets/morph.py"
+output = "src/kivy_pyspirv/widgets/morph.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["shape_from:float", "shape_to:float", "pressed:float", "tint:float4"]
+
+[tool.pyspirv.widgets-ripple]
+source = "src/kivy_pyspirv/widgets/ripple.py"
+output = "src/kivy_pyspirv/widgets/ripple.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["touch:float2", "pressed:float", "tint:float4"]
+
+[tool.pyspirv.widgets-toggle]
+source = "src/kivy_pyspirv/widgets/toggle.py"
+output = "src/kivy_pyspirv/widgets/toggle.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["shape_a:float", "shape_b:float", "morph:float", "tint:float4"]
+
+[tool.pyspirv.widgets-combine]
+source = "src/kivy_pyspirv/widgets/combine.py"
+output = "src/kivy_pyspirv/widgets/combine.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["op:float", "morph:float", "tint:float4"]
+
+[tool.pyspirv.widgets-merge]
+source = "src/kivy_pyspirv/widgets/merge.py"
+output = "src/kivy_pyspirv/widgets/merge.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["morph:float", "tint:float4"]
+
+[tool.pyspirv.widgets-switch]
+source = "src/kivy_pyspirv/widgets/switch.py"
+output = "src/kivy_pyspirv/widgets/switch.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["morph:float", "tint:float4", "tint_on:float4", "glow:float"]
+
+[tool.pyspirv.widgets-onion]
+source = "src/kivy_pyspirv/widgets/onion.py"
+output = "src/kivy_pyspirv/widgets/onion.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["shape:float", "pressed:float", "tint:float4"]
+
+[tool.pyspirv.widgets-neon]
+source = "src/kivy_pyspirv/widgets/neon.py"
+output = "src/kivy_pyspirv/widgets/neon.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["shape:float", "morph:float", "pressed:float", "tint:float4"]
+
+[tool.pyspirv.widgets-leds]
+source = "src/kivy_pyspirv/widgets/leds.py"
+output = "src/kivy_pyspirv/widgets/leds.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["count:float", "pressed:float", "tint:float4"]
+
+[tool.pyspirv.widgets-power]
+source = "src/kivy_pyspirv/widgets/power.py"
+output = "src/kivy_pyspirv/widgets/power.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["morph:float", "tint:float4"]
+
+[tool.pyspirv.widgets-glint]
+source = "src/kivy_pyspirv/widgets/glint.py"
+output = "src/kivy_pyspirv/widgets/glint.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["shape:float", "pressed:float", "tint:float4"]
+
+[tool.pyspirv.widgets-lift]
+source = "src/kivy_pyspirv/widgets/lift.py"
+output = "src/kivy_pyspirv/widgets/lift.glsl"
+uv-top-down = true
+target = "compute"
+arguments = ["shape:float", "morph:float", "tint:float4"]

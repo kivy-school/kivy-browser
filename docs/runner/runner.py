@@ -82,8 +82,8 @@ def started():
 
 
 def write_shader(kind, name, text):
-    import kivy_pyshader
-    with open(os.path.join(os.path.dirname(kivy_pyshader.__file__), kind, f'{name}.glsl'), 'w') as f:
+    import kivy_pyspirv
+    with open(os.path.join(os.path.dirname(kivy_pyspirv.__file__), kind, f'{name}.glsl'), 'w') as f:
         f.write(text)
 
 
